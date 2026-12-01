@@ -1,20 +1,16 @@
 <div align="center">
-  <img src="./banner.png" alt="Lashed1922: paisagem ao pôr do sol com um explorador de capa, bússola, corações e a missão principal: dominar a Reforma Tributária" width="100%">
+  <img src="./banner.png" alt="Lashed1922: Local descoberto. Fiscal, Java, Go e Automação. Missão principal: dominar a Reforma Tributária" width="100%">
 </div>
 
 <br>
 
 ## Sobre
 
-Trabalho com suporte e treinamento em sistemas fiscais e contábeis e crio ferramentas para automatizar o dia a dia fiscal.
+Trabalho com suporte e treinamento em sistemas fiscais e contábeis e crio ferramentas para automatizar o dia a dia fiscal. Estou finalizando a graduação em Ciências Contábeis, com o TCC sobre a Reforma Tributária e seus efeitos nas micro e pequenas empresas.
 
 <br>
 
 ## Diário de campo
-
-<div align="center">
-  <img src="./diario.png" alt="Projetos: calculadora-rtc-regime-regular, calculadora-rtc-simples-nacional e calculadora-rtc-gerador-danfse" width="100%">
-</div>
 
 | Projeto | Linguagem |
 | --- | --- |
@@ -26,6 +22,12 @@ Trabalho com suporte e treinamento em sistemas fiscais e contábeis e crio ferra
 
 ## Equipamento
 
+Java · Go · Domínio · Excel · Supabase · Apps Script · Cloudflare · SPED e ECF
+
+<br>
+
+## Trilha percorrida no último ano
+
 <div align="center">
-  <img src="./equipamento.png" alt="Java, Go, Domínio, Excel, Supabase, Apps Script, Cloudflare, SPED e ECF" width="100%">
+  <img src="./trilha.png" alt="Mapa de caverna com a trilha das contribuições do último ano" width="100%">
 </div>

@@ -1,0 +1,97 @@
+# ============================================================
+#  TEXTOS DO PERFIL  —  edite só o que vem DEPOIS dos dois pontos
+#  Linhas que começam com # são comentários (pode apagar ou ignorar).
+#  Salvou? Em ~1 minuto o perfil atualiza sozinho.
+# ============================================================
+
+## BANNER
+chamada: Local descoberto:
+titulo: LASHED1922
+subtitulo: Fiscal · Java · Go · Automação
+missao_principal: DOMINAR A REFORMA TRIBUTÁRIA
+
+## MISSOES
+# [x] = concluída   [ ] = em aberto
+[x] Calculadora Simples Nacional
+[x] Calculadora Regime Regular
+[x] Gerador de DANFSe
+[ ] Painel Central 2.0
+[ ] TCC
+
+## SOBRE
+chamada: Diário do explorador
+nome: Jackson R
+bio: Trabalho com suporte e treinamento em sistemas fiscais e contábeis e crio ferramentas para automatizar o dia a dia fiscal. Finalizando Ciências Contábeis, com o TCC sobre a Reforma Tributária.
+missao: Reforma Tributária
+
+## TITULOS
+sobre: SOBRE | o viajante
+diario: DIÁRIO DE CAMPO | projetos e descobertas
+amuletos: AMULETOS | ferramentas equipadas
+trilha: TRILHA PERCORRIDA | últimos 4 meses
+rodape: Fiscal · Java · Go · Automação
+
+# ============================================================
+#  DIÁRIOS DE CAMPO (cards)
+#  estado:   concluido  |  andamento  |  vazio
+#  retrato:  nome do arquivo em editar/retratos/ (ex.: retrato-1.png)
+#  personagem: só para estado "vazio" (nome que aparece no espaço em branco)
+#  link:     endereço aberto ao clicar (deixe vazio se não quiser)
+#  Para preencher um card em branco: troque estado para concluido
+#  e preencha etiqueta, titulo, descricao, linguagem e retrato.
+#  Para ter mais cards, copie um bloco inteiro e mude o número.
+# ============================================================
+
+## CARD 1
+estado: concluido
+etiqueta: Regime Regular
+titulo: calculadora-rtc-regime-regular
+descricao: Calculadora RTC da Receita Federal. Backup do repositório oficial.
+linguagem: Java
+status: concluído
+retrato: retrato-1.png
+link: https://github.com/Lashed1922/calculadora-rtc-regime-regular
+
+## CARD 2
+estado: concluido
+etiqueta: Simples Nacional
+titulo: calculadora-rtc-simples-nacional
+descricao: Calculadora RTC da Receita Federal. Backup do repositório oficial.
+linguagem: Java
+status: concluído
+retrato: retrato-2.png
+link: https://github.com/Lashed1922/calculadora-rtc-simples-nacional
+
+## CARD 3
+estado: concluido
+etiqueta: Gerador de DANFSe
+titulo: calculadora-rtc-gerador-danfse
+descricao: Calculadora RTC da Receita Federal. Backup do repositório oficial.
+linguagem: Go
+status: concluído
+retrato: retrato-3.png
+link: https://github.com/Lashed1922/calculadora-rtc-gerador-danfse
+
+## CARD 4
+estado: vazio
+personagem: Unn
+
+## CARD 5
+estado: vazio
+personagem: Ellina, a Cronista
+
+## CARD 6
+estado: vazio
+personagem: Vespa, Rainha da Colmeia
+
+## CARD 7
+estado: vazio
+personagem: Lorde Tolo
+
+## CARD 8
+estado: vazio
+personagem: O Rei Pálido
+
+## CARD 9
+estado: vazio
+personagem: Boon

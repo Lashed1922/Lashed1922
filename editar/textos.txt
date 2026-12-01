@@ -21,7 +21,7 @@ missao_principal: DOMINAR A REFORMA TRIBUTÁRIA
 ## SOBRE
 chamada: Diário do explorador
 nome: Jackson R
-bio: Trabalho com suporte e treinamento em sistemas fiscais e contábeis e crio ferramentas para automatizar o dia a dia fiscal. Finalizando Ciências Contábeis, com o TCC sobre a Reforma Tributária.
+bio: Trabalho com suporte e treinamento em sistemas fiscais e contábeis e crio ferramentas para automatizar o dia a dia fiscal.
 missao: Reforma Tributária
 
 ## TITULOS

@@ -27,7 +27,7 @@ jobs:
       - name: Gerar imagens e README
         run: node scripts/render.mjs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PERFIL_TOKEN }}
           CHROME_PATH: /usr/bin/google-chrome
       - name: Salvar alteracoes
         run: |

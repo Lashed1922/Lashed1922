@@ -1,0 +1,119 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+/* ---------- BANNER ---------- */
+#banner{position:relative;width:1084px;height:300px;border-radius:16px;overflow:hidden;border:2px solid #5f82ae;
+ background:#050912 url(fundo-banner.jpg) center/1084px 284px no-repeat;box-shadow:0 0 0 1px #07101f}
+#banner .luz{position:absolute;inset:0;background:radial-gradient(60% 90% at 48% 45%,rgba(90,150,230,.10),transparent 70%),
+ linear-gradient(180deg,rgba(5,9,18,.35),transparent 28%,transparent 62%,rgba(5,9,18,.85))}
+#banner .grao{position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;
+ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+#banner .vinheta{position:absolute;inset:0;box-shadow:inset 0 0 90px rgba(2,5,12,.85)}
+.centro{position:absolute;left:372px;width:360px;top:62px;text-align:center}
+.centro .pre{font:italic 500 27px Cor;color:#cfe0f7;text-shadow:0 2px 10px #000,0 0 16px rgba(120,180,255,.5)}
+.centro h1{font:700 54px/1.05 Cin;letter-spacing:.07em;color:#f4f8ff;margin:4px 0 8px;
+ text-shadow:0 3px 14px #000,0 0 26px rgba(130,190,255,.75),0 0 60px rgba(90,150,240,.45)}
+.centro .sub{font:500 23px Cor;color:#dbe8fa;letter-spacing:.04em;text-shadow:0 2px 10px #000}
+.centro .fio{display:flex;align-items:center;gap:10px;margin:0 auto 10px;width:250px}
+.centro .fio i{flex:1;height:1.5px;background:linear-gradient(90deg,transparent,#9cc2ee)}
+.centro .fio i:last-child{background:linear-gradient(270deg,transparent,#9cc2ee)}
+.centro .fio b{width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,#f6dc9a,#e2b857);box-shadow:0 0 10px rgba(226,184,87,.8)}
+/* contador de Geo (contribuições) */
+.geo{position:absolute;right:14px;top:10px;width:196px;height:58px;border-radius:12px;padding:6px 12px;text-align:right;
+ background:linear-gradient(180deg,rgba(10,20,40,.92),rgba(6,12,26,.92));border:1.5px solid #4c6f9c;box-shadow:0 0 18px rgba(80,150,230,.25),inset 0 0 14px rgba(80,150,230,.15)}
+.geo .n{font:700 31px/1 Cin;color:#f3d584;text-shadow:0 0 14px rgba(226,184,87,.7);display:flex;align-items:center;justify-content:flex-end;gap:9px}
+.geo .n svg{width:24px;height:24px}
+.geo .l{font:italic 500 15px Cor;color:#a9c4e6;margin-top:2px}
+/* painel de missão */
+.missao{position:absolute;left:792px;top:66px;right:0;bottom:0;padding:12px 18px 14px 22px;color:#3a2d16;
+ background:radial-gradient(130% 120% at 30% 15%,#e6d8b0 0%,#cdbb8c 62%,#a99565 100%);border:2px solid #6c5a36;border-right:0;border-bottom:0;border-top-left-radius:14px;
+ box-shadow:inset 0 0 26px rgba(80,55,20,.55),-6px 0 18px rgba(0,0,0,.45)}
+.missao .t{font:600 12.5px Cin;letter-spacing:.14em;color:#6a5630;margin-bottom:7px}
+.missao ul{list-style:none}
+.missao li{display:flex;align-items:center;gap:9px;font:700 17px/1.05 Cor;margin:4.4px 0}
+.missao li i{width:15px;height:15px;border:2px solid #4b3d24;border-radius:3px;display:inline-grid;place-items:center;font:normal 700 13px/1 Cor;color:#2f5d2a;background:rgba(255,255,255,.25)}
+.missao li.ok i::after{content:"✔"}
+.missao li.ok{color:#2c2417}
+.missao li:not(.ok){color:#5a4828}
+.missao .alvo{margin-top:7px;padding-top:7px;border-top:1.5px dashed #8b7647;font:700 15.5px/1.15 Cor;color:#3a2d16}
+.missao .alvo b{display:block;font:600 11px Cin;letter-spacing:.12em;color:#6a5630;margin-bottom:2px}
+.cantoban{position:absolute;width:34px;height:34px;border:2px solid #cfe0f7;opacity:.8}
+.cb1{left:10px;top:10px;border-right:0;border-bottom:0;border-top-left-radius:12px}
+.cb3{left:10px;bottom:10px;border-right:0;border-top:0;border-bottom-left-radius:12px}
+
+/* ---------- SOBRE ---------- */
+#sobre{width:1084px;padding:28px 36px 28px 36px;display:flex;gap:34px;align-items:center}
+#sobre .medalhao{position:relative;width:176px;height:176px;flex:none}
+#sobre .medalhao::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #6f8fb5;box-shadow:0 0 30px rgba(90,160,240,.45),inset 0 0 20px rgba(90,160,240,.25)}
+#sobre .medalhao::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px dashed rgba(159,196,238,.45)}
+#sobre .medalhao img{width:176px;height:176px;border-radius:50%;display:block;box-shadow:0 8px 22px rgba(0,0,0,.6)}
+#sobre .info{flex:1;position:relative}
+#sobre .pre{font:italic 500 22px Cor;color:#8fb3de}
+#sobre h2{font:700 40px/1.1 Cin;color:#f1f6ff;letter-spacing:.05em;margin:2px 0 9px;text-shadow:0 0 20px rgba(110,170,240,.5)}
+#sobre p{font:500 21.5px/1.38 Cor;color:#d6e2f3;max-width:740px}
+.chips{display:flex;gap:14px;margin-top:16px}
+.chip{border:1.5px solid #4d6f99;border-radius:11px;padding:8px 16px 9px;background:rgba(20,40,70,.6);box-shadow:inset 0 0 14px rgba(80,150,230,.12)}
+.chip .a{font:600 12px Cin;letter-spacing:.13em;color:#8fb3de}
+.chip .b{font:600 23px/1.2 Cin;letter-spacing:.02em;color:#f0f5ff;margin-top:2px}
+.chip .b em{font-style:normal;color:#f3d584}.chip .b small{font:700 21px Cor}
+</style>
+
+<!-- ================= BANNER =================
+     Edite os textos abaixo. Os números (contribuições) entram sozinhos. -->
+<div id="banner" data-img="banner">
+  <div class="luz"></div><div class="grao"></div>
+  <div class="centro">
+    <div class="pre">Local descoberto:</div>
+    <h1>LASHED1922</h1>
+    <div class="fio"><i></i><b></b><i></i></div>
+    <div class="sub">Fiscal · Java · Go · Automação</div>
+  </div>
+  <div class="geo">
+    <div class="n"><span data-auto="total">825</span>
+      <svg viewBox="0 0 24 24"><defs><radialGradient id="g" cx="35%" cy="30%"><stop offset="0" stop-color="#fff4cc"/><stop offset=".55" stop-color="#e2b857"/><stop offset="1" stop-color="#8b6317"/></radialGradient></defs><circle cx="12" cy="12" r="10" fill="url(#g)" stroke="#6b4c10" stroke-width="1.5"/><path d="M12 6.5l3.2 5.5-3.2 5.5-3.2-5.5z" fill="none" stroke="#7a5714" stroke-width="1.4"/></svg></div>
+    <div class="l">contribuições no ano</div>
+  </div>
+  <div class="missao">
+    <div class="t">MISSÕES</div>
+    <ul>
+      <!-- classe "ok" = concluída. Tire o "ok" para deixar em aberto. -->
+      <li class="ok"><i></i>Calculadora Simples Nacional</li>
+      <li class="ok"><i></i>Calculadora Regime Regular</li>
+      <li class="ok"><i></i>Gerador de DANFSe</li>
+      <li><i></i>Painel Central 2.0</li>
+      <li><i></i>TCC</li>
+    </ul>
+    <div class="alvo"><b>MISSÃO PRINCIPAL</b>DOMINAR A REFORMA TRIBUTÁRIA</div>
+  </div>
+  <div class="vinheta"></div><div class="cantoban cb1"></div><div class="cantoban cb3"></div>
+</div>
+<br>
+
+<!-- ================= SOBRE ================= -->
+<div id="sobre" class="moldura" data-img="sobre">
+  <div class="canto c1"></div><div class="canto c2"></div><div class="canto c3"></div><div class="canto c4"></div>
+  <i class="gema topo"></i><i class="gema base"></i>
+  <div class="medalhao"><img src="retratos/medalhao-azul.png" alt=""></div>
+  <div class="info">
+    <div class="pre">Diário do explorador</div>
+    <h2>Jackson R</h2>
+    <!-- EDITE o texto abaixo -->
+    <p>Trabalho com suporte e treinamento em sistemas fiscais e contábeis e crio ferramentas para automatizar o dia a dia fiscal. Finalizando Ciências Contábeis, com o TCC sobre a Reforma Tributária.</p>
+    <div class="chips">
+      <div class="chip"><div class="a">DIÁRIOS CONCLUÍDOS</div><div class="b"><em data-auto="concluidos">3</em> <small>de</small> <span data-auto="cards">9</span></div></div>
+      <div class="chip"><div class="a">CONTRIBUIÇÕES NO ANO</div><div class="b" data-auto="total">825</div></div>
+      <div class="chip"><div class="a">MISSÃO</div><div class="b" style="font:700 24px/1.15 Cor;letter-spacing:0;padding-top:1px">Reforma Tributária</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const D=window.__DADOS__||{};
+const fmt=n=>Number(n).toLocaleString('pt-BR');
+document.querySelectorAll('[data-auto]').forEach(e=>{
+  const k=e.dataset.auto; let v;
+  if(k==='total'&&D.total!=null) v=fmt(D.total);
+  if(k==='concluidos'&&D.cards) v=D.cards.concluidos;
+  if(k==='cards'&&D.cards) v=D.cards.total;
+  if(v!=null) e.textContent=v;
+});
+</script>

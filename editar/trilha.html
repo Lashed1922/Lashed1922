@@ -1,0 +1,75 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+#trilha{width:1084px;padding:20px 26px 18px}
+#trilha .linha{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px;position:relative}
+#trilha .linha .t{font:italic 500 21px Cor;color:#9fc0e6}
+#trilha .stats{display:flex;gap:22px}
+#trilha .st .a{font:600 11.5px Cin;letter-spacing:.13em;color:#8fb3de}
+#trilha .st .b{font:600 20px/1.2 Cin;color:#f0f5ff}
+#trilha .st .b em{font-style:normal;color:#f3d584}
+canvas{display:block;width:1030px;height:320px;border-radius:10px;position:relative}
+#trilha .leg{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-top:8px;font:italic 500 16px Cor;color:#9fc0e6;position:relative}
+#trilha .leg i{width:15px;height:15px;border-radius:50%;display:inline-block}
+</style>
+<!-- Esta imagem é gerada com os seus dados reais de contribuição (a Action atualiza sozinha todo dia). -->
+<div id="trilha" class="moldura" data-img="trilha">
+  <div class="canto c1"></div><div class="canto c2"></div><div class="canto c3"></div><div class="canto c4"></div>
+  <i class="gema topo"></i><i class="gema base"></i>
+  <div class="linha"><div class="t">Cada pedra é um dia de trabalho nos últimos 4 meses</div>
+    <div class="stats">
+      <div class="st"><div class="a">TOTAL NO ANO</div><div class="b"><em id="s-total">0</em></div></div>
+      <div class="st"><div class="a">MAIOR SEQUÊNCIA</div><div class="b"><em id="s-seq">0</em> dias</div></div>
+      <div class="st"><div class="a">DIA MAIS ATIVO</div><div class="b"><em id="s-max">0</em></div></div>
+    </div></div>
+  <canvas id="c" width="2060" height="640"></canvas>
+  <div class="leg">menos <i style="background:#2b3a55"></i><i style="background:#6fa6dc"></i><i style="background:#a9d6ff"></i><i style="background:#fff"></i><i style="background:#f2c35b"></i> mais</div>
+</div>
+<script>
+const D=window.__DADOS__||{};
+function amostra(){ // dados de exemplo (só aparecem se não houver dados reais)
+  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;const dias=[];const ini=new Date();ini.setDate(ini.getDate()-370);
+  for(let i=0;i<371;i++){const d=new Date(ini);d.setDate(ini.getDate()+i);const w=d.getDay();let n=r()<(w%6===0?.25:.62)?Math.floor(r()*r()*10):0;dias.push({d:d.toISOString().slice(0,10),n});}
+  return dias;
+}
+const todos=(D.dias&&D.dias.length?D.dias:amostra());
+const SEMANAS=16; // quantas semanas mostrar (16 = últimos 4 meses)
+const dias=todos.slice(-(SEMANAS*7-6));
+const total=D.total!=null?D.total:todos.reduce((a,x)=>a+x.n,0);
+// alinha em semanas (domingo = linha 0)
+const first=new Date(dias[0].d+'T12:00:00');const pad=first.getDay();
+const cells=[...Array(pad).fill(null),...dias];
+const weeks=Math.ceil(cells.length/7);
+const max=Math.max(1,...todos.map(x=>x.n));
+const nzs=todos.filter(x=>x.n>0).map(x=>x.n).sort((a,b)=>a-b);const q=p=>nzs.length?nzs[Math.min(nzs.length-1,Math.floor(p*nzs.length))]:1;
+const q1=q(.25),q2=q(.5),q3=q(.8);
+const lvl=n=>n===0?0:n<=q1?1:n<=q2?2:n<=q3?3:4;
+let seq=0,best=0;todos.forEach(x=>{if(x.n>0){seq++;best=Math.max(best,seq)}else seq=0});
+document.getElementById('s-total').textContent=Number(total).toLocaleString('pt-BR');
+document.getElementById('s-seq').textContent=best;
+document.getElementById('s-max').textContent=max;
+document.fonts.load('italic 500 14px Cor').then(()=>{window.__pronto=true;const cv=document.getElementById('c'),g=cv.getContext('2d');g.scale(2,2);
+const W=1030,H=320;
+// fundo de caverna
+let gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0a1223');gr.addColorStop(.5,'#0d192f');gr.addColorStop(1,'#070c18');g.fillStyle=gr;g.fillRect(0,0,W,H);
+let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function rocha(topo){g.beginPath();const base=topo?0:H;g.moveTo(0,base);let x=0;
+  while(x<W){const w=14+R()*34,h=10+R()*(topo?34:22);g.lineTo(x+w/2,base+(topo?h:-h));x+=w;g.lineTo(x,base+(topo?R()*6:-R()*6));}
+  g.lineTo(W,base);g.closePath();g.fillStyle=topo?'#050914':'#04070f';g.globalAlpha=.9;g.fill();g.globalAlpha=1;}
+rocha(true);rocha(false);
+// névoa
+let nv=g.createRadialGradient(W*.5,H*.5,10,W*.5,H*.5,W*.55);nv.addColorStop(0,'rgba(90,150,230,.10)');nv.addColorStop(1,'rgba(90,150,230,0)');g.fillStyle=nv;g.fillRect(0,0,W,H);
+const ml=22,mt=30,pw=Math.min((W-ml-14)/weeks,70),ph=(H-mt-26)/7,pitch=Math.min(pw,ph),rad=pitch*.43;
+const ox=ml+(W-ml-14-pw*weeks)/2,oy=mt+(H-mt-26-ph*7)/2;
+const pos=(w,d)=>[ox+w*pw+pw/2,oy+d*ph+ph/2];
+// pedras
+const cor=['#2b3a55','#6fa6dc','#a9d6ff','#ffffff','#f2c35b'];
+cells.forEach((c,i)=>{const w=Math.floor(i/7),d=i%7;if(!c)return;const[x,y]=pos(w,d);const l=lvl(c.n);
+  g.save();if(l>=2){g.shadowColor=l===4?'rgba(242,195,91,.9)':'rgba(160,210,255,.8)';g.shadowBlur=l===4?14:9;}
+  g.beginPath();g.arc(x,y,l===0?rad*.5:rad*(.8+l*.07),0,7);g.fillStyle=cor[l];g.globalAlpha=l===0?.55:1;g.fill();g.restore();
+  if(l>=1){g.beginPath();g.arc(x-rad*.25,y-rad*.25,rad*.22,0,7);g.fillStyle='rgba(255,255,255,.55)';g.fill();}});
+// meses
+const mes=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+g.font='italic 500 14px Cor, serif';g.fillStyle='#8fb3de';g.textAlign='left';let ult=-1;
+cells.forEach((c,i)=>{if(!c)return;const w=Math.floor(i/7),d=i%7;const dt=new Date(c.d+'T12:00:00');if(d===0&&(dt.getDate()<=7||i<7)){const m=dt.getMonth();if(m!==ult){ult=m;const[x]=pos(w,0);g.fillText(mes[m],x-6,H-9);}}});
+});
+</script>

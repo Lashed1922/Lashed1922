@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+#amuletos{width:1084px;padding:26px 34px 22px}
+.topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative}
+.topo .dica{font:italic 500 21px Cor;color:#9fc0e6}
+.entalhes{display:flex;align-items:center;gap:10px;border:1.5px solid #4d6f99;border-radius:11px;padding:7px 16px;background:rgba(20,40,70,.6)}
+.entalhes .a{font:600 12px Cin;letter-spacing:.13em;color:#8fb3de}
+.entalhes .b{font:600 22px Cin;color:#f0f5ff}
+.entalhes .b em{font-style:normal;color:#f3d584}
+.entalhes.sobre .b em{color:#ff8a8a}
+.fileira{display:flex;flex-wrap:wrap;justify-content:space-around;gap:22px 2px;position:relative}
+.amuleto{width:112px;display:flex;flex-direction:column;align-items:center;gap:9px}
+.selo{width:92px;height:92px;border-radius:50%;position:relative;display:grid;place-items:center;
+ background:radial-gradient(circle at 35% 30%,#2b4c7c,#0f1d36);border:4px solid #bccbe0;
+ box-shadow:0 0 0 2px #3b5a82,0 8px 18px rgba(0,0,0,.6),inset 0 0 16px rgba(0,0,0,.6),0 0 22px rgba(90,160,240,.22)}
+.selo img{width:100%;height:100%;border-radius:50%;display:block;position:absolute;inset:0;transform:scale(1.02)}
+.selo.anel{border-color:#bccbe0}
+.selo img.fill{inset:0}
+.amuleto b{font:700 18.5px/1.05 Cor;color:#e2ecfa;text-align:center}
+.pips{display:flex;gap:5px;height:12px}
+.pips i{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0bd,#e2b857 60%,#8b6317);box-shadow:0 0 8px rgba(226,184,87,.7)}
+</style>
+
+<!--
+  ===== COMO EDITAR OS AMULETOS =====
+  Cada <div class="amuleto"> é uma ferramenta/tecnologia. Mude o nome (<b>) e o custo (data-custo, de 1 a 3 entalhes).
+  Para a imagem: coloque um PNG quadrado em editar/icones/ e use <img src="icones/SEU-ARQUIVO.png">.
+  Sem imagem? Use <span class="txt">Sigla</span>.
+  No jogo o Cavaleiro tem no máximo 11 entalhes; passou disso aparece "Sobrecarregado".
+-->
+<div id="amuletos" class="moldura" data-img="amuletos">
+  <div class="canto c1"></div><div class="canto c2"></div><div class="canto c3"></div><div class="canto c4"></div>
+  <i class="gema topo" style="top:3px"></i><i class="gema base"></i>
+  <div class="topo">
+    <div class="dica">Equipados no banco de descanso</div>
+    <div class="entalhes" id="ent"><div class="a">ENTALHES EM USO</div><div class="b"><em id="usados">0</em> / 11</div></div>
+  </div>
+  <div class="fileira">
+    <div class="amuleto" data-custo="2"><div class="selo"><svg viewBox="0 0 64 64" width="58" height="58"><path d="M18 26h24v12a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z" fill="#e8eef8"/><path d="M42 29h4a5 5 0 0 1 0 10h-4" fill="none" stroke="#e8eef8" stroke-width="3.5"/><path d="M22 50h20" stroke="#e8eef8" stroke-width="3.5" stroke-linecap="round"/><path d="M26 10c-4 4 4 6 0 11M34 10c-4 4 4 6 0 11" fill="none" stroke="#f08a3a" stroke-width="3" stroke-linecap="round"/></svg></div><b>Java</b><div class="pips"></div></div>
+    <div class="amuleto" data-custo="2"><div class="selo"><span style="font:700 34px Cin;color:#79d4ea;text-shadow:0 0 12px rgba(90,200,230,.65)">Go</span></div><b>Go</b><div class="pips"></div></div>
+    <div class="amuleto" data-custo="2"><div class="selo"><img src="icones/dominio.png" alt=""></div><b>Domínio</b><div class="pips"></div></div>
+    <div class="amuleto" data-custo="1"><div class="selo"><img src="icones/excel.png" alt=""></div><b>Excel</b><div class="pips"></div></div>
+    <div class="amuleto" data-custo="1"><div class="selo"><img src="icones/supabase.png" alt=""></div><b>Supabase</b><div class="pips"></div></div>
+    <div class="amuleto" data-custo="1"><div class="selo"><img src="icones/appsscript.png" alt=""></div><b>Apps Script</b><div class="pips"></div></div>
+    <div class="amuleto" data-custo="1"><div class="selo"><img src="icones/cloudflare.png" alt=""></div><b>Cloudflare</b><div class="pips"></div></div>
+    <div class="amuleto" data-custo="1"><div class="selo"><img src="icones/sped.png" alt=""></div><b>SPED e ECF</b><div class="pips"></div></div>
+  </div>
+</div>
+<script>
+let soma=0;
+document.querySelectorAll('.amuleto').forEach(a=>{
+  const c=+a.dataset.custo||1; soma+=c;
+  a.querySelector('.pips').innerHTML='<i></i>'.repeat(c);
+});
+document.getElementById('usados').textContent=soma;
+if(soma>11){const e=document.getElementById('ent');e.classList.add('sobre');e.querySelector('.a').textContent='SOBRECARREGADO';}
+</script>

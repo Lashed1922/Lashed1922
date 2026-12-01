@@ -6,7 +6,7 @@
 
 ## Sobre
 
-Trabalho com suporte e treinamento em sistemas fiscais e contábeis e crio ferramentas para automatizar o dia a dia fiscal. Estou finalizando a graduação em Ciências Contábeis, com o TCC sobre a Reforma Tributária e seus efeitos nas micro e pequenas empresas.
+Trabalho com suporte e treinamento em sistemas fiscais e contábeis e crio ferramentas para automatizar o dia a dia fiscal.
 
 <br>
 
